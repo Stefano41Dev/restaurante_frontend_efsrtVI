@@ -59,7 +59,7 @@
 /* BOTÓN FLOTANTE */
 .boton-circulo {
   position: fixed;
-  bottom: 30px;
+  bottom: 90px;
   right: 30px;
   width: 60px;
   height: 60px;

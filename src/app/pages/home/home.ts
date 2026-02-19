@@ -3,11 +3,12 @@ import {AuthService} from '../../core/services/auth/auth.service';
 import {RouterModule, RouterOutlet} from '@angular/router';
 import {listadoMenu, MenuItem} from './models/MenuItem';
 import {OrdenService} from '../../core/services/orden/orden.service';
+import { Chatbot } from "../../chatbot/chatbot";
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterOutlet, RouterModule],
+  imports: [RouterOutlet, RouterModule, Chatbot],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

@@ -230,4 +230,51 @@
     background-color: #e7191f;
     color: white;
   }
+  
+  .btn-ordenes-wrapper {
+  position: sticky;
+  bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+  z-index: 10;
+}
+
+
+}
+/* Botón principal */
+.btn-ordenes {
+  background: linear-gradient(135deg, #7c0604, #92140e);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 2.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+
+  box-shadow: 0 10px 25px rgba(31, 164, 99, 0.35);
+  transition: all 0.25s ease;
+}
+
+/* Hover */
+.btn-ordenes:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(31, 164, 99, 0.45);
+  background: linear-gradient(135deg, rgb(183, 74, 55), #c22018);
+}
+
+/* Active */
+.btn-ordenes:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 15px rgba(31, 164, 99, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .btn-ordenes {
+    width: 90%;
+    text-align: center;
+  }
 }

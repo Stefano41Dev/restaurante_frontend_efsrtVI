@@ -1,0 +1,136 @@
+/* =========================
+   LAYOUT GENERAL
+   ========================= */
+
+.ordenes-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.ordenes-content {
+    flex: 1;
+}
+
+/* =========================
+   PAGINACIÓN ABAJO (SIN CAMBIAR ESTILO)
+   ========================= */
+
+.menu__paginacion {
+    margin-top: auto;
+    position: sticky;
+    bottom: 0;
+    background: #FFEFF0;
+    z-index: 50;
+}
+
+/* ⚠️ NO se toca ningún botón, color, borde, hover, etc.
+   Se conserva todo lo que ya tenías */
+
+/* =========================
+   MODAL EXPORTAR
+   ========================= */
+
+/* FONDO OSCURECIDO */
+.export-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(3px);
+}
+
+/* MODAL */
+.export-container {
+    width: 400px;
+    padding: 24px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    animation: fadeInScale 0.2s ease;
+}
+
+/* Animación suave */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.export-format {
+    text-align: center;
+    margin-bottom: 10px;
+    background-color: #15803d;
+}
+
+.export-format span {
+    display: inline-block;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+.export-options {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    color: black;
+    border-radius: 10px;
+    background-color: #a4dfa4;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.option:hover {
+    background: #f3f4f6;
+    transform: translateY(-1px);
+}
+
+.option input[type="radio"] {
+    accent-color: #16a34a;
+    transform: scale(1.1);
+}
+
+.export-confirm {
+    text-align: center;
+}
+
+.btn-export {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-export:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(22, 163, 74, 0.4);
+}
+
+.btn-export:active {
+    transform: translateY(0);
+    box-shadow: none;
+}

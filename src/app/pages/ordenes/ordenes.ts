@@ -9,7 +9,8 @@ import {InformacionAdicionalBoletaRequest} from '../../core/models/reporte/Infor
 import {ReporteService} from '../../core/services/reporte/reporte.service';
 import {Modal} from '../../shared/components/ajustes/modal/modal';
 import {FormsModule} from '@angular/forms';
-
+import { Router } from '@angular/router';
+import { computed } from '@angular/core';
 @Component({
   selector: 'ordenes',
   standalone: true,
@@ -18,6 +19,7 @@ import {FormsModule} from '@angular/forms';
     CurrencyPipe,
     Modal,
     FormsModule
+    
   ],
   styleUrls: ['./ordenes.css']
 })
@@ -26,7 +28,8 @@ export class Ordenes implements OnInit, OnDestroy {
   constructor(
     private readonly ordenService: OrdenService,
     private readonly webSocketService: WebsocketService,
-    private readonly reportService: ReporteService
+    private readonly reportService: ReporteService,
+    private readonly router: Router
   ) {}
 
   ordenes = signal<OrdenResponseDTO[]>([]);
@@ -171,5 +174,8 @@ export class Ordenes implements OnInit, OnDestroy {
       error: (err) => console.log('Error al pagar la orden:', err)
     })
   }
-
+  irATodasLasOrdenes(){
+    this.router.navigate(['/inicio/todas-ordenes']);
+  }
+  
 }

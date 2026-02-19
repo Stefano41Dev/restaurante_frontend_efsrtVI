@@ -23,7 +23,16 @@ export class OrdenService {
       .set('size', size.toString());
     return this.http.get<PaginatedResponse<OrdenResponseDTO>>(`${this.fullApiUrl}`, {params});
   }
+  obtenerOrdenesPorEstado(page: number, size: number, estado?: string): Observable<PaginatedResponse<OrdenResponseDTO>> {
+     let params = new HttpParams()
+    .set('page', page.toString())
+    .set('size', size.toString());
 
+    if (estado) {
+      params = params.set('estado', estado);
+    }
+    return this.http.get<PaginatedResponse<OrdenResponseDTO>>(`${this.fullApiUrl}/estado`, {params});
+  }
   // OBTENER LISTADO DE LAS ÓRDENES DEL DÍA Y ACTIVAS
   obtenerOrdenesDelDia(page: number, size: number, estados?: string[]): Observable<PaginatedResponse<OrdenResponseDTO>> {
     let params = new HttpParams()
@@ -72,4 +81,15 @@ export class OrdenService {
     return this.http.delete<void>(`${this.fullApiUrl}`);
   }
 
+  exportarOrdenes(page?: number, size?: number) {
+    let url = `${environment.apiUrl}/reports/export`;
+
+    if (page !== undefined && size !== undefined) {
+      url += `?page=${page}&size=${size}`;
+    }
+
+    return this.http.get(url, {
+      responseType: 'blob'
+    });
+  }
 }

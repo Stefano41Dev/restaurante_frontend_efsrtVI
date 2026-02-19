@@ -50,10 +50,23 @@
             <button (click)="abrirModalGenerarBoleta(orden)">Generar Boleta 🧾</button>
           }
         </div>
+
       </div>
     }
+    
   </div>
+  
+  @if (filtroActivo() === 'PAGADA') {
+  <div class="btn-ordenes-wrapper">
+    <button class="btn-ordenes" (click)="irATodasLasOrdenes()">
+      Historial de ordenes
+    </button>
+  </div>
+  }
 
+  
+  
+ 
   @if (totalPages > 1) {
     <nav class="menu__paginacion" aria-label="Paginación">
       <button (click)="cargarDatos(0)" [disabled]="currentPage === 0">

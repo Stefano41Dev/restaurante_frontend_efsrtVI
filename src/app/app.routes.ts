@@ -15,6 +15,7 @@ import {OpcionesPedido} from './pages/pedido/sub-pages/opciones-pedidos/opciones
 import {NuevoPedido} from './pages/pedido/sub-pages/nuevo-pedido/nuevo-pedido';
 import {ActualizarPedido} from './pages/pedido/sub-pages/actualizar-pedido/actualizar-pedido';
 import {Reparto} from './pages/reparto/reparto';
+import { TodasOrdenes } from './pages/ordenes/todas-ordenes/todas-ordenes';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
@@ -30,6 +31,7 @@ export const routes: Routes = [
       { path: 'bienvenida', component: Welcome },
       { path: 'menu', component: Menu },
       { path: 'ordenes', component: Ordenes },
+      {path: 'todas-ordenes', component: TodasOrdenes},
       { path: 'reparto', component: Reparto },
       {
         path: 'pedido',

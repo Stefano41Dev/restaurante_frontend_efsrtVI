@@ -1,0 +1,116 @@
+<div class="ordenes-layout">
+
+  <!-- CONTENIDO -->
+  <div class="ordenes-content">
+
+    @if (isModalExportActive) {
+      <div class="export-overlay" (click)="isModalExportActive = false">
+        <div class="export-container" (click)="$event.stopPropagation()">
+          <div class="export-format">
+            <span>XLS</span>
+          </div>
+
+          <div class="export-options">
+            <label class="option">
+              <input type="radio" name="exportOption" value="pagina"
+                     [(ngModel)]="exportOption">
+              <span>Esta página</span>
+            </label>
+
+            <label class="option">
+              <input type="radio" name="exportOption" value="todo"
+                     [(ngModel)]="exportOption">
+              <span>Todo el registro</span>
+            </label>
+          </div>
+
+          <div class="export-confirm">
+            <button class="btn-export" (click)="exportar()">Exportar</button>
+          </div>
+        </div>
+      </div>
+    }
+
+    <div class="ordenes-grid">
+      @for (orden of ordenes(); track orden.id) {
+        <div class="tarjeta-orden">
+          <!-- tu tarjeta igual -->
+           <div class="tarjeta-orden">
+            <div class="tarjeta-cabecera">
+              <p>{{ orden.codigo_orden }}</p>
+              <p>Nº de Mesa: {{ orden.numero_mesa }}</p>
+            </div>
+            <div class="tarjeta-contenido">
+              <div>
+                <span>{{orden.estado_orden}}</span>
+              </div>
+              <h3>Contenido:</h3>
+              <ul>
+                @for (detalle of orden.detalles; track detalle.id) {
+                  <li>
+                    {{detalle.cantidad}} x {{ detalle.nombre_item_menu}} - 
+                    Total {{detalle.total | currency:'PEN':'symbol':'1.2-2'}}
+                  </li>
+                }
+              </ul>
+            </div>
+            <div>
+              <span>
+                {{ (orden.fecha_creacion + 'T' + orden.hora_creacion) | date:'dd/MM/yyyy hh:mm a' }}
+              </span>
+            </div>
+            <div class="tarjeta-piepagina">
+              <p>Monto SubTotal: S/ {{ orden.monto_sub_total |  currency:'PEN':'symbol':'1.2-2'}}</p>
+              <p>Total Orden: S/ {{orden.monto_total | currency:'PEN':'symbol':'1.2-2'}}</p>
+            </div>
+
+         </div>
+        </div>
+      }
+    </div>
+
+  </div>
+
+  <!-- PAGINACIÓN -->
+  @if (totalPages > 0) {
+    <nav class="menu__paginacion" aria-label="Paginación">
+
+      <button (click)="cargarOrdenes(0)" [disabled]="currentPage === 0">
+        Primero
+      </button>
+
+      <button (click)="cargarOrdenes(currentPage - 1)" [disabled]="currentPage === 0">
+        Anterior
+      </button>
+
+      @for (pageNum of pageNumbers; track pageNum) {
+        <button
+          (click)="cargarOrdenes(pageNum - 1)"
+          [class.active]="currentPage === pageNum - 1">
+          {{ pageNum }}
+        </button>
+      }
+
+      <button (click)="cargarOrdenes(currentPage + 1)"
+              [disabled]="currentPage >= totalPages - 1">
+        Siguiente
+      </button>
+
+      <button (click)="cargarOrdenes(totalPages - 1)"
+              [disabled]="currentPage >= totalPages - 1">
+        Último
+      </button>
+
+      <button class="btn-exportar" (click)="mostrarModalExportar()">
+        Exportar
+      </button>
+
+
+      <button class="btn-volver" (click)="irAOrdenes()">
+        Volver a Órdenes
+      </button>
+
+    </nav>
+  }
+
+</div>
